@@ -1,0 +1,203 @@
+<!-- 
+  ========== IoT CLASSIFIER DASHBOARD ==========
+  Local web UI that shows all classified devices
+  Open in browser after running network_scanner.py
+  No internet needed — runs completely offline
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🥷 IoT Network Dashboard</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  padding: 20px;
+}
+h1 {
+  font-size: 2em;
+  margin-bottom: 5px;
+  color: #0f9;
+  text-shadow: 0 0 10px rgba(0,255,153,0.3);
+}
+.subtitle { color: #888; margin-bottom: 25px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: #16213e;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #2a2a5e;
+  transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-3px); border-color: #0f9; }
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.device-type {
+  background: #0f9;
+  color: #1a1a2e;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+.device-ip {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #fff;
+}
+.detail { margin: 8px 0; }
+.detail-label { color: #888; font-size: 0.9em; }
+.detail-value { color: #ccc; }
+.stats {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #2a2a5e;
+}
+.by-type {
+  margin-top: 25px;
+  padding: 15px;
+  background: #0d1b2a;
+  border-radius: 10px;
+}
+.type-group { margin: 5px 0; }
+.type-badge {
+  display: inline-block;
+  background: #2a2a5e;
+  padding: 3px 10px;
+  border-radius: 12px;
+  margin: 3px 5px 3px 0;
+}
+.warning {
+  background: #332;
+  border: 1px solid #fa0;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+  color: #fa0;
+}
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  color: #555;
+  font-size: 0.85em;
+}
+.refresh-btn {
+  background: #0f9;
+  color: #1a1a2e;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 15px 0;
+}
+.refresh-btn:hover { background: #0bf; }
+</style>
+</head>
+<body>
+
+<h1>🥷 IoT Network Dashboard</h1>
+<p class="subtitle">All devices discovered & classified — last scan results</p>
+
+<button class="refresh-btn" onclick="loadDevices()">🔄 Refresh</button>
+<div id="stats-panel"></div>
+<div id="dashboard"></div>
+<div id="device-list"></div>
+
+<div class="footer">
+  IoT Classifier · <a href="#" onclick="loadDevices()">Last Scan: <span id="timestamp">--</span></a>
+</div>
+
+<script>
+async function loadDevices() {
+  const dash = document.getElementById("dashboard");
+  const list = document.getElementById("device-list");
+  const stats = document.getElementById("stats-panel");
+  const ts = document.getElementById("timestamp");
+  
+  try {
+    const resp = await fetch("last_scan.json");
+    if (!resp.ok) throw new Error("No scan data yet");
+    const data = await resp.json();
+    
+    const now = new Date().toLocaleString();
+    ts.textContent = `loaded ${now}`;
+    
+    // Stats
+    let byType = {};
+    for (const d of data.devices) {
+      if (!byType[d.type]) byType[d.type] = 0;
+      byType[d.type]++;
+    }
+    
+    stats.innerHTML = `
+      <div class="by-type">
+        <span style="color:#888">📊 ${data.count} devices</span>
+        ${Object.entries(byType).map(([t, n]) => 
+          `<span class="type-badge">${t} (${n})</span>`
+        ).join("")}
+      </div>
+    `;
+    
+    // Device cards
+    if (data.devices.length === 0) {
+      list.innerHTML = '<div class="warning">⚠️ No devices found in scan results</div>';
+      return;
+    }
+    
+    list.innerHTML = '<div class="grid">' + 
+      data.devices.map(d => `
+        <div class="card">
+          <div class="card-header">
+            <span class="device-type">${d.type}</span>
+            <span style="color:#888;font-size:0.85em">${d.confidence}</span>
+          </div>
+          <div class="device-ip">${d.ip}</div>
+          <div class="detail">
+            <div class="detail-label">MAC Address</div>
+            <div class="detail-value">${d.mac}</div>
+          </div>
+          <div class="detail">
+            <div class="detail-label">Hostname</div>
+            <div class="detail-value">${d.hostname || "Unknown"}</div>
+          </div>
+          <div class="stats">
+            <div class="detail-label">Classification confidence</div>
+            <div class="detail-value">${d.confidence}</div>
+          </div>
+        </div>
+      `).join("") + '</div>';
+    
+    dash.innerHTML = `<p style="color:#0f9">✅ Dashboard loaded — ${data.count} devices</p>`;
+    
+  } catch (e) {
+    stats.innerHTML = `
+      <div class="warning">
+        ⚠️ No scan results found. <br>
+        Run the network scanner first: 
+        <code style="background:#2a2a5e; padding:3px 8px; border-radius:4px;">
+          python scripts/network_scanner.py
+        </code>
+      </div>
+    `;
+    list.innerHTML = '';
+    ts.textContent = 'no data';
+  }
+}
+
+loadDevices();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+                precision    recall  f1-score   support
+
+   AirPurifier       0.20      0.95      0.33       225
+         Audio       0.95      0.88      0.91    138492
+        Camera       0.99      0.83      0.90    265273
+           Fan       0.07      0.94      0.13       603
+           Hub       0.88      0.86      0.87     28178
+     Humidifer       0.43      0.95      0.60       215
+      Lighting       0.48      0.75      0.58     15870
+ Motion_Sensor       0.15      0.83      0.25      6365
+            PC       0.98      0.94      0.96     56238
+          Plug       0.72      0.80      0.76     49767
+   PowerOutlet       0.70      0.97      0.82      2016
+         Scale       0.04      0.43      0.08        14
+    SmartBoard       0.30      0.92      0.45      2221
+            TV       0.73      0.97      0.83      3713
+Vacuum_Cleaner       0.24      0.97      0.38      1403
+ VideoDoorbell       0.86      0.98      0.92      1934
+       Weather       0.17      0.78      0.28      1827
+  baby_monitor       0.57      0.98      0.72      3284
+  coffee_maker       0.53      0.83      0.64      4021
+  power_switch       0.75      0.97      0.85     17478
+       printer       0.72      0.99      0.83      2911
+        router       0.77      0.45      0.57     76505
+  sleep_sensor       0.42      0.93      0.58      1926
+    smartphone       0.69      0.96      0.80     11663
+
+      accuracy                           0.81    692142
+     macro avg       0.56      0.87      0.63    692142
+  weighted avg       0.88      0.81      0.83    692142

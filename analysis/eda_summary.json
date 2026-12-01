@@ -1,0 +1,115 @@
+{
+  "class_distribution": {
+    "AirPurifier": 225,
+    "Audio": 138492,
+    "Camera": 265273,
+    "Fan": 603,
+    "Hub": 28178,
+    "Humidifer": 215,
+    "Lighting": 15870,
+    "Motion_Sensor": 6365,
+    "PC": 56238,
+    "Plug": 49767,
+    "PowerOutlet": 2016,
+    "Scale": 14,
+    "SmartBoard": 2221,
+    "TV": 3713,
+    "Vacuum_Cleaner": 1403,
+    "VideoDoorbell": 1934,
+    "Weather": 1827,
+    "baby_monitor": 3284,
+    "coffee_maker": 4021,
+    "power_switch": 17478,
+    "printer": 2911,
+    "router": 76505,
+    "sleep_sensor": 1926,
+    "smartphone": 11663
+  },
+  "top_features_by_mi": [
+    [
+      "BytesPerPkt",
+      0.913274790677693
+    ],
+    [
+      "SubflowBwdByts",
+      0.8487180417352
+    ],
+    [
+      "PktSizeAvg",
+      0.8385771287548525
+    ],
+    [
+      "PktLenMean",
+      0.8318944067212386
+    ],
+    [
+      "TotLenBwdPkts",
+      0.8293849769524648
+    ],
+    [
+      "BwdPktLenMax",
+      0.8242284280385119
+    ],
+    [
+      "BwdPktByteRatio",
+      0.8077024846231406
+    ],
+    [
+      "BwdPktLenMean",
+      0.806972102265672
+    ],
+    [
+      "PktLenMax",
+      0.8010907431612146
+    ],
+    [
+      "BwdSegSizeAvg",
+      0.7997388198814623
+    ],
+    [
+      "FlowIATMax",
+      0.780748527148722
+    ],
+    [
+      "FlowPkts/s",
+      0.7577430854576277
+    ],
+    [
+      "FlowIATMean",
+      0.746985172644969
+    ],
+    [
+      "BwdPkts/s",
+      0.7301711716024912
+    ],
+    [
+      "FlowDuration",
+      0.6917673052868434
+    ],
+    [
+      "FwdPkts/s",
+      0.6722971402517222
+    ],
+    [
+      "FlowByts/s",
+      0.6520524335723707
+    ],
+    [
+      "HeaderPktRatio",
+      0.6395553285712774
+    ],
+    [
+      "PktLenVar",
+      0.6302142993384643
+    ],
+    [
+      "FlowIATMin",
+      0.6209829531772204
+    ]
+  ],
+  "missing_values": {
+    "total_missing_cells": 0,
+    "features_with_missing": 0
+  },
+  "feature_correlation_note": "Strong correlations exist between timing-related features (IAT variants) and byte-count features"
+}

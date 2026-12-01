@@ -1,0 +1,16 @@
+{
+  "pca": {
+    "explained_variance_2d": 0.3277494671488742,
+    "pc1_variance": 0.17704505793329445,
+    "pc2_variance": 0.1507044092155798,
+    "explained_variance_50d": 0.9996253003384977
+  },
+  "kmeans": {
+    "k": 24,
+    "silhouette_score": 0.5335804022607935,
+    "adjusted_rand_index": 0.1600710116161333,
+    "normalized_mutual_info": 0.1608492235467389
+  },
+  "n_components_95pct": 24,
+  "n_components_99pct": 32
+}
